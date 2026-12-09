@@ -350,17 +350,14 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
       <span class="eyebrow">Quem vai cuidar de você</span>
       <h2>Dra. Nayara Costa</h2>
       <p class="role">Especialista em Harmonização Facial em Curitiba</p>
-      <p class="big">Uma trajetória de recomeços que se transformou em propósito.</p>
-      <p class="intro">Minha história não é sobre ter escolhido um caminho perfeito, mas sobre ter atravessado caminhos difíceis, recomeçado e aprendido a enxergar propósito até naquilo que, por muito tempo, não fez sentido para mim.</p>
+      <p class="big">Uma história de recomeços que virou propósito.</p>
+      <p class="intro">Entrei na Biomedicina em 2010 sonhando com a perícia criminal. A estética me encontrou logo no segundo período e nunca mais saiu de mim.</p>
       <ol class="time">
-        <li><span class="y">2010</span><p><strong>O começo na Biomedicina</strong>Entrei na faculdade sonhando com a perícia criminal. Já no segundo período comecei a trabalhar com estética, e foi ali que desenvolvi o olhar técnico e detalhista que hoje levo para cada rosto.</p></li>
-        <li><span class="y">2021</span><p><strong>O recomeço</strong>Uma cirurgia na coluna mudou completamente meus planos. Quando pude voltar ao mercado, a estética era onde estavam a minha experiência e o meu talento.</p></li>
-        <li><span class="y">Clínica</span><p><strong>Coordenadora técnica</strong>Atuei ao lado de uma médica por quem tenho muita gratidão, liderando a parte técnica dos atendimentos.</p></li>
-        <li><span class="y">Gestão</span><p><strong>Gerente de rede de franquias</strong>Assumi a gerência de uma rede de franquias de estética e aprendi o que faz uma experiência de atendimento ser realmente excelente.</p></li>
-        <li><span class="y">Rennova</span><p><strong>Representante de uma das maiores marcas de injetáveis</strong>Convivi com protocolos, produtos e profissionais de referência, o que me deu uma visão profunda sobre segurança e resultado.</p></li>
-        <li><span class="y">Hoje</span><p><strong>Referência em Harmonização Facial em Curitiba</strong>Voltei a empreender com o meu próprio espaço, unindo técnica, experiência e acolhimento em cada atendimento.</p></li>
+        <li><span class="y">2021</span><p><strong>O recomeço</strong>Uma cirurgia na coluna mudou todos os meus planos. Recomecei pela estética, onde estavam o meu talento e a minha experiência.</p></li>
+        <li><span class="y">Bastidores</span><p><strong>Anos do outro lado do mercado</strong>Fui coordenadora técnica ao lado de uma médica, gerente de uma rede de franquias e representante da Rennova. Ali aprendi o que torna um resultado seguro e um atendimento inesquecível.</p></li>
+        <li><span class="y">Hoje</span><p><strong>O meu próprio espaço</strong>Voltei a empreender para cuidar de cada mulher como eu gostaria de ser cuidada: com técnica, verdade e acolhimento.</p></li>
       </ol>
-      <blockquote><h3>O que me move</h3><p>“Meu propósito vai além dos procedimentos estéticos. Tenho um desejo genuíno de me conectar com mulheres, contribuir para a autoestima delas e exercer o papel de acolhimento e transformação que acredito que Deus colocou no meu coração.”</p></blockquote>
+      <blockquote><h3>O que me move</h3><p>“Acredito que Deus colocou no meu coração o desejo de acolher mulheres. Cada rosto que eu cuido é uma autoestima sendo reconstruída.”</p></blockquote>
       <a class="btn" data-wa="Olá, Dra. Nayara! Conheci sua história pelo site e quero agendar minha avaliação." href="#contato"><svg><use href="#i-wa"/></svg>Agendar minha avaliação</a>
     </div>
   </div>
@@ -429,14 +426,15 @@ document.getElementById('tx').innerHTML = TX.map(([t,d]) =>
 
 // [arquivo, largura, altura] de cada par antes/depois em img/ad/ (ex.: img/ad/01-antes.webp e img/ad/01-depois.webp).
 // Enquanto estiver vazio, a galeria mostra cards de exemplo no mesmo formato.
-const FOTOS = [];
+// pares antes/depois em img/ad (NN-antes.webp e NN-depois.webp)
+const FOTOS = Array.from({ length: 9 }, (_, i) => [String(i + 1).padStart(2, '0'), 1000, 1000, '']);
 const gal = document.getElementById('gal');
 const ARROWS = '<svg viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // sem fotos ainda: cards de exemplo no mesmo formato, com o arraste funcionando
 const PARES = FOTOS.length ? FOTOS : ['Lábios','Contorno facial','Rinomodelação','Toxina botulínica','Rejuvenescimento'].map(t => [null, 1000, 1000, t]);
 gal.innerHTML = PARES.map(([f, w, h, t], i) => `<div class="ba${i === 0 ? ' hint' : ''}" style="--r:${(w / h).toFixed(4)}">
-  ${f ? `<img src="img/ad/${f}-antes.webp" width="${w}" height="${h}" alt="Antes" loading="${i < 3 ? 'eager' : 'lazy'}">
-  <img class="after" src="img/ad/${f}-depois.webp" width="${w}" height="${h}" alt="Depois" loading="${i < 3 ? 'eager' : 'lazy'}">`
+  ${f ? `<img src="img/ad/${f}-antes.webp" width="${w}" height="${h}" alt="Paciente antes do procedimento" loading="${i < 3 ? 'eager' : 'lazy'}">
+  <img class="after" src="img/ad/${f}-depois.webp" width="${w}" height="${h}" alt="Paciente depois do procedimento" loading="${i < 3 ? 'eager' : 'lazy'}">`
   : `<div class="phb"><span>Foto antes<br><small>${t}</small></span></div><div class="phb after"><span>Foto depois<br><small>${t}</small></span></div>`}
   <div class="bar"></div><span class="tag tl">Antes</span><span class="tag tr">Depois</span>
   <button class="knob" type="button" role="slider" aria-label="Arraste para comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">${ARROWS}</button>
