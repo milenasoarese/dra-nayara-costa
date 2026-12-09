@@ -8,7 +8,7 @@
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Harmonização facial natural e sofisticada em Curitiba com a Dra. Nayara Costa, biomédica esteta. Contorno, lábios, toxina botulínica e bioestimuladores. Agende sua avaliação.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f4ede5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -19,9 +19,9 @@
    LAYOUT mesmo esqueleto da LP da Dra. Hendy: hero com arco, antes/depois arrastável, objetivos,
    tratamentos, sobre com linha do tempo, dúvidas, contato com mapa, CTA fixo no celular */
 :root{color-scheme:light;
---bg:#ffffff;--soft:#f6f2ee;--card:#ffffff;
---ink:#1f1c1b;--mute:#6d6562;--line:#e9e2dc;
---gold:#a8876a;--gold2:#c9b29b;--gold3:#efe6dd;--deep:#1f1c1b}
+--bg:#f4ede5;--soft:#ebe2d7;--card:#ffffff;
+--ink:#1f1c1b;--mute:#6d6562;--line:#e1d6ca;
+--gold:#a8876a;--gold2:#c9b29b;--gold3:#e8dccd;--deep:#1f1c1b}
 *{box-sizing:border-box;min-width:0}
 img{max-width:100%}[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -47,7 +47,7 @@ a{color:inherit}
 .btn.light{background:#fff;color:var(--ink)}
 .btn.light:hover{background:var(--gold3)}
 /* header */
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,#fff 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 header .wrap{display:flex;align-items:center;gap:28px;height:70px}
 .brand{display:flex;align-items:center;gap:11px;font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;text-decoration:none;white-space:nowrap;line-height:1}
 .brand img{height:44px;width:auto}
@@ -56,7 +56,7 @@ nav{display:flex;gap:26px;margin-left:auto;font-size:14px}
 nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
 header .btn{min-height:44px;padding:0 22px;font-size:14px}
 /* hero */
-.hero{background:radial-gradient(70% 90% at 88% 20%,var(--gold3),transparent 70%),linear-gradient(180deg,#fff,var(--soft));position:relative;overflow:hidden}
+.hero{background:radial-gradient(70% 90% at 88% 20%,var(--gold3),transparent 70%),linear-gradient(180deg,var(--bg),var(--soft));position:relative;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
 .hero h1{font-size:clamp(46px,6.2vw,80px)}
 .hero .sub{font-size:19px;margin:24px 0 16px;color:var(--mute)}
