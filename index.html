@@ -70,16 +70,16 @@ header .btn{min-height:44px;padding:0 22px;font-size:14px}
 .arch{position:relative;aspect-ratio:1/1}
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
 .dust i{position:absolute;border-radius:50%;background:radial-gradient(#c9a26b,#d9b98466 45%,#d9b98400 70%);opacity:0;animation:bokeh linear infinite}
-.logo{position:absolute;left:50%;top:48%;width:100%;aspect-ratio:1400/927;translate:-50% -50%;filter:drop-shadow(0 12px 18px #7a57301f);animation:lfloat 7s ease-in-out 5s infinite}
+.logo{position:absolute;left:50%;top:48%;width:100%;aspect-ratio:1400/927;translate:-50% -50%;filter:drop-shadow(0 12px 18px #7a57301f);animation:lfloat 7s ease-in-out 3s infinite}
 .tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .tilt>*{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .l-rosto{overflow:visible;translate:0 0 20px}
 .l-rosto path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--t) cubic-bezier(.45,0,.25,1) var(--d) forwards}
 .l-rosto .fio path{stroke:url(#fg);stroke-width:1.6}
 .l-rosto .luz path{stroke:#fffaf0;stroke-opacity:.7;stroke-width:.45;transform:translate(-.3px,-.35px)}
-.l-letras{translate:0 0 30px;-webkit-mask:linear-gradient(90deg,#000 44%,#0000 56%) 100% 0/300% 100% no-repeat;mask:linear-gradient(90deg,#000 44%,#0000 56%) 100% 0/300% 100% no-repeat;animation:wipe 2.1s cubic-bezier(.5,0,.3,1) 1.9s forwards}
-.shine{translate:0 0 32px;background:linear-gradient(105deg,#fff0 42%,#fff8e6d9 50%,#fff0 58%) no-repeat;background-size:320% 100%;background-position:130% 0;-webkit-mask:url(img/logo/h-mascara.webp) center/100% 100%;mask:url(img/logo/h-mascara.webp) center/100% 100%;animation:shine 8s ease-in-out 4.4s infinite}
-.l-nome{translate:0 0 16px;opacity:0;animation:nome 1.6s cubic-bezier(.2,.7,.2,1) 3.5s forwards}
+.l-letras{translate:0 0 30px;-webkit-mask:linear-gradient(90deg,#000 44%,#0000 56%) 100% 0/300% 100% no-repeat;mask:linear-gradient(90deg,#000 44%,#0000 56%) 100% 0/300% 100% no-repeat;animation:wipe 1.15s cubic-bezier(.5,0,.3,1) 1s forwards}
+.shine{translate:0 0 32px;background:linear-gradient(105deg,#fff0 42%,#fff8e6d9 50%,#fff0 58%) no-repeat;background-size:320% 100%;background-position:130% 0;-webkit-mask:url(img/logo/h-mascara.webp) center/100% 100%;mask:url(img/logo/h-mascara.webp) center/100% 100%;animation:shine 8s ease-in-out 2.9s infinite}
+.l-nome{translate:0 0 16px;opacity:0;animation:nome 1s cubic-bezier(.2,.7,.2,1) 1.75s forwards}
 .js .archbox:not(.go) *,.js .archbox:not(.go) *::before,.js .archbox:not(.go) *::after{animation-play-state:paused!important}
 
 /* faixa */
@@ -146,6 +146,7 @@ header .btn{min-height:44px;padding:0 22px;font-size:14px}
 /* sobre a dra */
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,84px);align-items:start}
 .portrait{position:sticky;top:100px}
+.so-m{display:none!important}
 .portrait figure{margin:0;aspect-ratio:4/5;border-radius:999px 999px 20px 20px;overflow:hidden;box-shadow:0 30px 70px -36px #1f1c1b88}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
 .big{font:500 clamp(24px,2.6vw,30px)/1.3 "Cormorant Garamond",serif;margin:20px 0 10px}
@@ -215,7 +216,7 @@ footer a{color:#efe6dd}
 
 .q{flex-basis:84%}
 .swipe{display:block}
-.portrait{position:static}
+.portrait{position:static}.so-m{display:flex!important;margin-bottom:22px}.no-m{display:none!important}
 .portrait{max-width:360px}
 .map,.map iframe{min-height:300px}}
 @media(max-width:600px){
@@ -268,7 +269,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
         <div class="dust" aria-hidden="true"></div>
         <div class="logo" role="img" aria-label="Logo da Dra. Nayara Costa, especialista em HOF: rosto feminino em traço dourado formando as iniciais NC">
           <div class="tilt" aria-hidden="true">
-            <svg class="l-rosto" viewBox="134.4 139.0 448.5 297.0" aria-hidden="true"><defs><linearGradient id="fg" gradientUnits="userSpaceOnUse" x1="140" y1="140" x2="580" y2="420"><stop offset="0" stop-color="#9a7340"/><stop offset=".14" stop-color="#ecd3a0"/><stop offset=".27" stop-color="#b68c4f"/><stop offset=".4" stop-color="#f6e4bb"/><stop offset=".53" stop-color="#ab8045"/><stop offset=".67" stop-color="#e6c990"/><stop offset=".8" stop-color="#9c7241"/><stop offset=".92" stop-color="#f1dcab"/><stop offset="1" stop-color="#a27844"/></linearGradient></defs><g class="fio"><path pathLength="1" style="--d:0.3s;--t:1.2s" d="M 182.72 193.20 C 179.12 207.60 176.24 219.12 171.20 229.20 C 164.00 245.04 152.48 258.00 145.28 267.36 C 142.40 271.68 143.84 276.00 148.88 276.72 C 152.48 277.44 155.36 276.72 158.24 278.16"/><path pathLength="1" style="--d:1.35s;--t:0.35s" d="M 153.92 272.40 C 157.52 270.24 161.84 272.40 160.40 276.00"/><path pathLength="1" style="--d:1.0s;--t:0.7s" d="M 182.00 202.56 C 192.80 196.80 205.04 200.40 213.68 211.20 C 202.88 206.88 192.08 205.44 182.00 205.44"/><path pathLength="1" style="--d:1.25s;--t:0.7s" d="M 187.04 209.04 C 178.40 220.56 177.68 234.96 183.44 243.60 C 187.04 247.92 192.80 250.08 199.28 248.64"/><path pathLength="1" style="--d:1.55s;--t:0.5s" d="M 172.64 298.32 C 164.72 290.40 151.76 288.24 148.16 293.28 C 146.00 297.60 156.08 301.20 172.64 298.32"/><path pathLength="1" style="--d:1.75s;--t:0.5s" d="M 172.64 302.64 C 161.84 302.64 151.76 302.64 149.60 306.96 C 148.16 312.00 156.80 314.88 166.88 310.56"/><path pathLength="1" style="--d:1.95s;--t:0.45s" d="M 157.52 319.92 C 151.76 325.68 148.88 330.72 149.60 335.04 C 150.32 340.08 154.64 342.24 161.84 342.24"/></g><g class="luz"><path pathLength="1" style="--d:0.3s;--t:1.2s" d="M 182.72 193.20 C 179.12 207.60 176.24 219.12 171.20 229.20 C 164.00 245.04 152.48 258.00 145.28 267.36 C 142.40 271.68 143.84 276.00 148.88 276.72 C 152.48 277.44 155.36 276.72 158.24 278.16"/><path pathLength="1" style="--d:1.35s;--t:0.35s" d="M 153.92 272.40 C 157.52 270.24 161.84 272.40 160.40 276.00"/><path pathLength="1" style="--d:1.0s;--t:0.7s" d="M 182.00 202.56 C 192.80 196.80 205.04 200.40 213.68 211.20 C 202.88 206.88 192.08 205.44 182.00 205.44"/><path pathLength="1" style="--d:1.25s;--t:0.7s" d="M 187.04 209.04 C 178.40 220.56 177.68 234.96 183.44 243.60 C 187.04 247.92 192.80 250.08 199.28 248.64"/><path pathLength="1" style="--d:1.55s;--t:0.5s" d="M 172.64 298.32 C 164.72 290.40 151.76 288.24 148.16 293.28 C 146.00 297.60 156.08 301.20 172.64 298.32"/><path pathLength="1" style="--d:1.75s;--t:0.5s" d="M 172.64 302.64 C 161.84 302.64 151.76 302.64 149.60 306.96 C 148.16 312.00 156.80 314.88 166.88 310.56"/><path pathLength="1" style="--d:1.95s;--t:0.45s" d="M 157.52 319.92 C 151.76 325.68 148.88 330.72 149.60 335.04 C 150.32 340.08 154.64 342.24 161.84 342.24"/></g></svg>
+            <svg class="l-rosto" viewBox="134.4 139.0 448.5 297.0" aria-hidden="true"><defs><linearGradient id="fg" gradientUnits="userSpaceOnUse" x1="140" y1="140" x2="580" y2="420"><stop offset="0" stop-color="#9a7340"/><stop offset=".14" stop-color="#ecd3a0"/><stop offset=".27" stop-color="#b68c4f"/><stop offset=".4" stop-color="#f6e4bb"/><stop offset=".53" stop-color="#ab8045"/><stop offset=".67" stop-color="#e6c990"/><stop offset=".8" stop-color="#9c7241"/><stop offset=".92" stop-color="#f1dcab"/><stop offset="1" stop-color="#a27844"/></linearGradient></defs><g class="fio"><path pathLength="1" style="--d:0.1s;--t:0.7s" d="M 182.72 193.20 C 179.12 207.60 176.24 219.12 171.20 229.20 C 164.00 245.04 152.48 258.00 145.28 267.36 C 142.40 271.68 143.84 276.00 148.88 276.72 C 152.48 277.44 155.36 276.72 158.24 278.16"/><path pathLength="1" style="--d:0.65s;--t:0.22s" d="M 153.92 272.40 C 157.52 270.24 161.84 272.40 160.40 276.00"/><path pathLength="1" style="--d:0.5s;--t:0.4s" d="M 182.00 202.56 C 192.80 196.80 205.04 200.40 213.68 211.20 C 202.88 206.88 192.08 205.44 182.00 205.44"/><path pathLength="1" style="--d:0.6s;--t:0.4s" d="M 187.04 209.04 C 178.40 220.56 177.68 234.96 183.44 243.60 C 187.04 247.92 192.80 250.08 199.28 248.64"/><path pathLength="1" style="--d:0.72s;--t:0.3s" d="M 172.64 298.32 C 164.72 290.40 151.76 288.24 148.16 293.28 C 146.00 297.60 156.08 301.20 172.64 298.32"/><path pathLength="1" style="--d:0.82s;--t:0.3s" d="M 172.64 302.64 C 161.84 302.64 151.76 302.64 149.60 306.96 C 148.16 312.00 156.80 314.88 166.88 310.56"/><path pathLength="1" style="--d:0.92s;--t:0.3s" d="M 157.52 319.92 C 151.76 325.68 148.88 330.72 149.60 335.04 C 150.32 340.08 154.64 342.24 161.84 342.24"/></g><g class="luz"><path pathLength="1" style="--d:0.1s;--t:0.7s" d="M 182.72 193.20 C 179.12 207.60 176.24 219.12 171.20 229.20 C 164.00 245.04 152.48 258.00 145.28 267.36 C 142.40 271.68 143.84 276.00 148.88 276.72 C 152.48 277.44 155.36 276.72 158.24 278.16"/><path pathLength="1" style="--d:0.65s;--t:0.22s" d="M 153.92 272.40 C 157.52 270.24 161.84 272.40 160.40 276.00"/><path pathLength="1" style="--d:0.5s;--t:0.4s" d="M 182.00 202.56 C 192.80 196.80 205.04 200.40 213.68 211.20 C 202.88 206.88 192.08 205.44 182.00 205.44"/><path pathLength="1" style="--d:0.6s;--t:0.4s" d="M 187.04 209.04 C 178.40 220.56 177.68 234.96 183.44 243.60 C 187.04 247.92 192.80 250.08 199.28 248.64"/><path pathLength="1" style="--d:0.72s;--t:0.3s" d="M 172.64 298.32 C 164.72 290.40 151.76 288.24 148.16 293.28 C 146.00 297.60 156.08 301.20 172.64 298.32"/><path pathLength="1" style="--d:0.82s;--t:0.3s" d="M 172.64 302.64 C 161.84 302.64 151.76 302.64 149.60 306.96 C 148.16 312.00 156.80 314.88 166.88 310.56"/><path pathLength="1" style="--d:0.92s;--t:0.3s" d="M 157.52 319.92 C 151.76 325.68 148.88 330.72 149.60 335.04 C 150.32 340.08 154.64 342.24 161.84 342.24"/></g></svg>
             <img class="l-letras" src="img/logo/h-letras.webp" alt="" width="1400" height="927">
             <span class="shine"></span>
             <img class="l-nome" src="img/logo/h-nome.webp" alt="" width="1400" height="927">
@@ -326,10 +327,11 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
 <section class="band" id="sobre">
   <div class="wrap about">
     <div class="portrait rv">
+      <span class="eyebrow so-m">Quem vai cuidar de você</span>
       <figure><img src="img/dra-nayara.webp" width="853" height="1280" alt="Dra. Nayara Costa em seu consultório" loading="lazy"></figure>
     </div>
     <div class="rv">
-      <span class="eyebrow">Quem vai cuidar de você</span>
+      <span class="eyebrow no-m">Quem vai cuidar de você</span>
       <h2>Dra. Nayara Costa</h2>
       <p class="big">Uma história de recomeços que virou propósito.</p>
       <p class="intro">Entrei na Biomedicina em 2010 sonhando com a perícia criminal. A estética me encontrou logo no segundo período e nunca mais saiu de mim.</p>
