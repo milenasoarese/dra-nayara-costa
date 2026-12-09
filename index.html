@@ -136,8 +136,11 @@ header .btn{min-height:44px;padding:0 22px;font-size:14px}
 /* tratamentos */
 .tx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
 .tx article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 26px;display:flex;flex-direction:column;gap:12px}
-.tx .ic{width:46px;height:46px;border-radius:50%;background:var(--gold3);display:grid;place-items:center;color:var(--gold)}
-.tx .ic svg{width:22px;height:22px}
+.tx article{overflow:hidden}
+.tx figure{margin:-28px -26px 8px;aspect-ratio:4/3;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--gold3),var(--soft));display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.tx figure::before{content:"";width:34px;height:34px;opacity:.55;background:currentColor;color:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.tx figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tx article:hover figure img{transform:scale(1.04)}
 .tx p{color:var(--mute);font-size:15px;margin:0}
 .tx .btn{align-self:flex-start;margin-top:auto;min-height:44px;padding:0 20px;font-size:14px}
 /* sobre a dra */
@@ -391,17 +394,18 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
 // WhatsApp Business da clínica (DDI + DDD + número, só dígitos)
 const WHATSAPP = '5541984911021';
 
-const ICON = '<svg viewBox="0 0 24 24"><use href="#i-spark"/></svg>';
+// foto de cada tratamento: img/tratamentos/<arquivo>.webp (proporção 4:3, ex.: 1200x900).
+// Sem o arquivo, o card mostra um espaço reservado com ícone de câmera.
 const TX = [
-  ['Preenchimento labial','Lábios mais definidos, hidratados e com volume na medida certa, respeitando o seu formato e o equilíbrio do rosto.'],
-  ['Toxina botulínica','Suaviza rugas da testa, entre as sobrancelhas e pés de galinha, deixando a expressão leve e descansada.'],
-  ['Rinomodelação','Corrige pequenas imperfeições e eleva a ponta do nariz sem cirurgia, para um perfil mais harmônico.'],
-  ['Contorno mandibular e mento','Define a mandíbula e projeta o queixo, trazendo mais estrutura e proporção ao rosto.'],
-  ['Bioestimulador de colágeno','Devolve firmeza, sustentação e viço à pele, tratando a flacidez de forma progressiva e natural.'],
-  ['Harmonização masculina','Traços mais marcantes e definidos, preservando a masculinidade e a naturalidade do rosto.']
+  ['labial','Preenchimento labial','Lábios mais definidos, hidratados e com volume na medida certa, respeitando o seu formato e o equilíbrio do rosto.'],
+  ['toxina','Toxina botulínica','Suaviza rugas da testa, entre as sobrancelhas e pés de galinha, deixando a expressão leve e descansada.'],
+  ['rinomodelacao','Rinomodelação','Corrige pequenas imperfeições e eleva a ponta do nariz sem cirurgia, para um perfil mais harmônico.'],
+  ['mandibula-mento','Contorno mandibular e mento','Define a mandíbula e projeta o queixo, trazendo mais estrutura e proporção ao rosto.'],
+  ['bioestimulador','Bioestimulador de colágeno','Devolve firmeza, sustentação e viço à pele, tratando a flacidez de forma progressiva e natural.'],
+  ['masculina','Harmonização masculina','Traços mais marcantes e definidos, preservando a masculinidade e a naturalidade do rosto.']
 ];
-document.getElementById('tx').innerHTML = TX.map(([t,d]) =>
-  `<article class="rv"><div class="ic">${ICON}</div><h3>${t}</h3><p>${d}</p><a class="btn line" data-wa="Olá, Dra. Nayara! Vim pelo site e quero saber mais sobre ${t.toLowerCase()}." href="#contato"><svg><use href="#i-wa"/></svg>Agendar minha avaliação</a></article>`).join('');
+document.getElementById('tx').innerHTML = TX.map(([f,t,d]) =>
+  `<article class="rv"><figure><img src="img/tratamentos/${f}.webp" alt="${t}" width="1200" height="900" loading="lazy" onerror="this.remove()"></figure><h3>${t}</h3><p>${d}</p><a class="btn line" data-wa="Olá, Dra. Nayara! Vim pelo site e quero saber mais sobre ${t.toLowerCase()}." href="#contato"><svg><use href="#i-wa"/></svg>Agendar minha avaliação</a></article>`).join('');
 
 // [arquivo, largura, altura] de cada par antes/depois em img/ad/ (ex.: img/ad/01-antes.webp e img/ad/01-depois.webp).
 // Enquanto estiver vazio, a galeria mostra cards de exemplo no mesmo formato.
