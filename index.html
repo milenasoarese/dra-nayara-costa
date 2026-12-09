@@ -69,8 +69,6 @@ header .btn{min-height:44px;padding:0 22px;font-size:14px}
 .archbox{position:relative;justify-self:center;width:min(100%,460px);order:-1}
 .arch{position:relative;aspect-ratio:1/1}
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
-.arch .glow{position:absolute;inset:-6% -10% 0;background:radial-gradient(closest-side,#f3dcb47a 0,#f3dcb433 45%,#f3dcb400 72%);opacity:0;animation:fadeIn 2.4s ease .1s forwards,breathe 6s ease-in-out 3s infinite alternate}
-.arch .rays{position:absolute;left:50%;top:44%;width:170%;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(#c9a26b12 0 3deg,#c9a26b00 3deg 15deg);-webkit-mask:radial-gradient(closest-side,#000 10%,#0000 72%);mask:radial-gradient(closest-side,#000 10%,#0000 72%);opacity:0;animation:fadeIn 3s ease 1.2s forwards,spin 120s linear infinite}
 .dust i{position:absolute;border-radius:50%;background:radial-gradient(#c9a26b,#d9b98466 45%,#d9b98400 70%);opacity:0;animation:bokeh linear infinite}
 .logo{position:absolute;left:50%;top:48%;width:100%;aspect-ratio:1400/927;translate:-50% -50%;filter:drop-shadow(0 12px 18px #7a57301f);animation:lfloat 7s ease-in-out 5s infinite}
 .tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -90,8 +88,6 @@ header .btn{min-height:44px;padding:0 22px;font-size:14px}
 .strip span{font:italic 500 22px "Cormorant Garamond",serif;padding:0 26px;display:inline-flex;align-items:center;gap:52px}
 .strip span::after{content:"✦";font-style:normal;font-size:11px;color:var(--gold2)}
 @keyframes fadeIn{to{opacity:1}}
-@keyframes breathe{from{opacity:.65;transform:scale(.95)}to{opacity:1;transform:scale(1.05)}}
-@keyframes spin{to{rotate:360deg}}
 @keyframes bokeh{0%{opacity:0;transform:translateY(0)}20%{opacity:var(--o)}80%{opacity:calc(var(--o)*.6)}100%{opacity:0;transform:translateY(-90px)}}
 @keyframes lfloat{50%{transform:translateY(-7px)}}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -226,7 +222,7 @@ header .btn{display:none}
 .float{display:flex;position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;background:#25a35a;box-shadow:0 12px 30px -8px #1f1c1b88}
 .float:hover{background:#1f8f4e}
 footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.strip div,.archbox *,.archbox *::before,.archbox *::after{animation:none!important}.l-rosto path{stroke-dashoffset:0}.l-letras{-webkit-mask:none;mask:none}.l-nome,.glow,.rays{opacity:1}.shine,.dust{display:none}.rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.strip div,.archbox *,.archbox *::before,.archbox *::after{animation:none!important}.l-rosto path{stroke-dashoffset:0}.l-letras{-webkit-mask:none;mask:none}.l-nome{opacity:1}.shine,.dust{display:none}.rv{opacity:1;transform:none}}
 @keyframes fade{to{opacity:1}}
 </style>
 </head>
@@ -266,7 +262,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
     </div>
     <div class="archbox">
       <div class="arch">
-        <span class="glow"></span><span class="rays"></span><div class="dust" aria-hidden="true"></div>
+        <div class="dust" aria-hidden="true"></div>
         <div class="logo" role="img" aria-label="Logo da Dra. Nayara Costa, especialista em HOF: rosto feminino em traço dourado formando as iniciais NC">
           <div class="tilt" aria-hidden="true">
             <svg class="l-rosto" viewBox="134.4 139.0 448.5 297.0" aria-hidden="true"><defs><linearGradient id="fg" gradientUnits="userSpaceOnUse" x1="140" y1="140" x2="580" y2="420"><stop offset="0" stop-color="#9a7340"/><stop offset=".14" stop-color="#ecd3a0"/><stop offset=".27" stop-color="#b68c4f"/><stop offset=".4" stop-color="#f6e4bb"/><stop offset=".53" stop-color="#ab8045"/><stop offset=".67" stop-color="#e6c990"/><stop offset=".8" stop-color="#9c7241"/><stop offset=".92" stop-color="#f1dcab"/><stop offset="1" stop-color="#a27844"/></linearGradient></defs><g class="fio"><path pathLength="1" style="--d:0.3s;--t:1.2s" d="M 182.72 193.20 C 179.12 207.60 176.24 219.12 171.20 229.20 C 164.00 245.04 152.48 258.00 145.28 267.36 C 142.40 271.68 143.84 276.00 148.88 276.72 C 152.48 277.44 155.36 276.72 158.24 278.16"/><path pathLength="1" style="--d:1.35s;--t:0.35s" d="M 153.92 272.40 C 157.52 270.24 161.84 272.40 160.40 276.00"/><path pathLength="1" style="--d:1.0s;--t:0.7s" d="M 182.00 202.56 C 192.80 196.80 205.04 200.40 213.68 211.20 C 202.88 206.88 192.08 205.44 182.00 205.44"/><path pathLength="1" style="--d:1.25s;--t:0.7s" d="M 187.04 209.04 C 178.40 220.56 177.68 234.96 183.44 243.60 C 187.04 247.92 192.80 250.08 199.28 248.64"/><path pathLength="1" style="--d:1.55s;--t:0.5s" d="M 172.64 298.32 C 164.72 290.40 151.76 288.24 148.16 293.28 C 146.00 297.60 156.08 301.20 172.64 298.32"/><path pathLength="1" style="--d:1.75s;--t:0.5s" d="M 172.64 302.64 C 161.84 302.64 151.76 302.64 149.60 306.96 C 148.16 312.00 156.80 314.88 166.88 310.56"/><path pathLength="1" style="--d:1.95s;--t:0.45s" d="M 157.52 319.92 C 151.76 325.68 148.88 330.72 149.60 335.04 C 150.32 340.08 154.64 342.24 161.84 342.24"/></g><g class="luz"><path pathLength="1" style="--d:0.3s;--t:1.2s" d="M 182.72 193.20 C 179.12 207.60 176.24 219.12 171.20 229.20 C 164.00 245.04 152.48 258.00 145.28 267.36 C 142.40 271.68 143.84 276.00 148.88 276.72 C 152.48 277.44 155.36 276.72 158.24 278.16"/><path pathLength="1" style="--d:1.35s;--t:0.35s" d="M 153.92 272.40 C 157.52 270.24 161.84 272.40 160.40 276.00"/><path pathLength="1" style="--d:1.0s;--t:0.7s" d="M 182.00 202.56 C 192.80 196.80 205.04 200.40 213.68 211.20 C 202.88 206.88 192.08 205.44 182.00 205.44"/><path pathLength="1" style="--d:1.25s;--t:0.7s" d="M 187.04 209.04 C 178.40 220.56 177.68 234.96 183.44 243.60 C 187.04 247.92 192.80 250.08 199.28 248.64"/><path pathLength="1" style="--d:1.55s;--t:0.5s" d="M 172.64 298.32 C 164.72 290.40 151.76 288.24 148.16 293.28 C 146.00 297.60 156.08 301.20 172.64 298.32"/><path pathLength="1" style="--d:1.75s;--t:0.5s" d="M 172.64 302.64 C 161.84 302.64 151.76 302.64 149.60 306.96 C 148.16 312.00 156.80 314.88 166.88 310.56"/><path pathLength="1" style="--d:1.95s;--t:0.45s" d="M 157.52 319.92 C 151.76 325.68 148.88 330.72 149.60 335.04 C 150.32 340.08 154.64 342.24 161.84 342.24"/></g></svg>
