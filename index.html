@@ -8,7 +8,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Harmonização facial natural e sofisticada em Curitiba com a Dra. Nayara Costa, biomédica esteta. Contorno, lábios, toxina botulínica e bioestimuladores. Agende sua avaliação.">
 <meta name="theme-color" content="#ffffff">
-<link rel="preload" as="image" href="img/dra-nayara-perfil.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -65,18 +64,24 @@ header .btn{min-height:44px;padding:0 22px;font-size:14px}
 .ticks b{color:var(--ink);font-weight:600}
 .trust{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:13px;color:var(--mute)}
 .trust i{width:8px;height:8px;border-radius:50%;background:#25a35a;box-shadow:0 0 0 4px #25a35a26}
-.arch::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff26,inset 0 -120px 120px -60px #1f1c1b66;pointer-events:none}
-.arch .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform-origin:45% 35%;animation:unveil 1.9s cubic-bezier(.65,.05,.25,1) .15s both,drift 20s ease-in-out 2.1s infinite alternate}
-.js .arch .photo,.js .arch .sheen{animation-play-state:paused}.js .archbox.go .photo,.js .archbox.go .sheen{animation-play-state:running}
-.arch .sheen{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 38%,#fff1dc66 50%,transparent 62%) no-repeat;background-size:250% 100%;background-position:150% 0;mix-blend-mode:screen;animation:shine 8s ease-in-out 2.3s infinite}
 .archbox{position:relative;justify-self:center;width:min(100%,460px);order:-1}
 .arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 20px 20px;overflow:hidden;background:radial-gradient(75% 55% at 45% 40%,#3b3431,#1f1c1b 72%);box-shadow:0 40px 80px -40px #1f1c1baa;max-height:640px}
+.mono{position:absolute;left:50%;top:50%;width:86%;transform:translate(-50%,-48%);overflow:visible;animation:float 7s ease-in-out 4.6s infinite}
+.mono .letter{opacity:0;transform-box:fill-box;transform-origin:50% 60%;animation:rise 1.8s cubic-bezier(.2,.7,.2,1) .5s forwards}
+.mono .ln{stroke:#5f554e;stroke-width:1.35;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s cubic-bezier(.55,.05,.3,1) forwards}
+.mono .p1{animation-delay:1.3s}.mono .p2{animation-delay:1.7s}.mono .p3{animation-delay:2.4s;animation-duration:1.4s}.mono .p4{animation-delay:2.6s;animation-duration:1.2s}.mono .p5{animation-delay:3s;animation-duration:.8s}.mono .p6{animation-delay:3.5s;animation-duration:.5s}
+.arch.lit{background:radial-gradient(70% 60% at 50% 42%,#fffdf9,#f7efe6 60%,#efe3d6);box-shadow:inset 0 0 0 1px #ffffff,inset 0 0 38px 6px #f2cf9a99,0 0 70px -10px #f0cf9e88,0 40px 80px -40px #1f1c1b55;animation:lighton 1.6s ease .1s both}
+.js .arch.lit,.js .mono,.js .mono .letter,.js .mono .ln{animation-play-state:paused}.js .archbox.go .arch.lit,.js .archbox.go .mono,.js .archbox.go .mono .letter,.js .archbox.go .mono .ln{animation-play-state:running}
 .archbox::before{content:"";position:absolute;inset:-14px -14px 26px;border:1px solid var(--gold2);border-radius:999px 999px 26px 26px;pointer-events:none}
 /* faixa */
 .strip{background:var(--deep);color:#efe6dd;overflow:hidden;white-space:nowrap;padding:18px 0}
 .strip div{display:inline-flex;animation:slide 36s linear infinite}
 .strip span{font:italic 500 22px "Cormorant Garamond",serif;padding:0 26px;display:inline-flex;align-items:center;gap:52px}
 .strip span::after{content:"✦";font-style:normal;font-size:11px;color:var(--gold2)}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.97);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes float{50%{transform:translate(-50%,-48%) translateY(-6px)}}
+@keyframes lighton{from{box-shadow:inset 0 0 0 1px #ffffff,inset 0 0 0 0 #f2cf9a00,0 0 0 -10px #f0cf9e00,0 40px 80px -40px #1f1c1b55;filter:brightness(.92)}to{filter:none}}
 @keyframes slide{to{transform:translateX(-50%)}}
 /* placeholders de foto */
 .ph{position:relative;overflow:hidden;border-radius:14px;background:repeating-linear-gradient(135deg,var(--soft) 0 14px,#efe8e2 14px 15px);border:1px solid var(--line);display:grid;place-items:center;text-align:center;color:var(--mute);font-size:13px;padding:16px}
@@ -205,11 +210,8 @@ header .btn{display:none}
 .float{display:flex;position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;background:#25a35a;box-shadow:0 12px 30px -8px #1f1c1b88}
 .float:hover{background:#1f8f4e}
 footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.strip div,.arch .photo,.arch .sheen{animation:none!important}.rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.strip div,.arch.lit,.mono,.mono .letter,.mono .ln{animation:none!important}.mono .letter{opacity:1}.mono .ln{stroke-dashoffset:0}.rv{opacity:1;transform:none}}
 @keyframes fade{to{opacity:1}}
-@keyframes unveil{from{clip-path:inset(100% 0 0 0);transform:scale(1.14);filter:brightness(.7) saturate(.7)}to{clip-path:inset(0 0 0 0);transform:scale(1.03);filter:none}}
-@keyframes drift{from{transform:scale(1.03)}to{transform:scale(1.09) translate(1%,-1%)}}
-@keyframes shine{0%{background-position:150% 0}28%,100%{background-position:-50% 0}}
 </style>
 </head>
 <body>
@@ -247,8 +249,22 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
       <p class="trust"><i></i>Atendimento direto pelo WhatsApp · Avaliação individual</p>
     </div>
     <div class="archbox">
-      <div class="arch">
-        <img class="photo" src="img/dra-nayara-perfil.webp" width="920" height="1150" alt="Dra. Nayara Costa de perfil em sua clínica em Curitiba"><span class="sheen"></span>
+      <div class="arch lit">
+        <svg class="mono" viewBox="0 0 400 480" role="img" aria-label="Monograma N da Dra. Nayara Costa com perfil feminino em traço fino">
+<defs>
+<linearGradient id="gN" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8925a"/><stop offset=".45" stop-color="#e2c48f"/><stop offset=".62" stop-color="#c7a066"/><stop offset="1" stop-color="#8f6a37"/></linearGradient>
+<linearGradient id="gS" gradientUnits="userSpaceOnUse" x1="-260" y1="0" x2="-60" y2="120"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fffaf0" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="0 0;760 0;760 0" keyTimes="0;.3;1" dur="7s" begin="3.6s" repeatCount="indefinite"/></linearGradient>
+</defs>
+<g class="letter"><path d="M 77.3 106.0 90.0 107.0 V 73.3 Q 90.0 370.6 99.5 382.9 Q 109.1 395.1 128.7 395.1 Q 129.7 395.1 129.7 398.1 Q 129.7 401.0 128.7 401.0 Q 116.0 401.0 109.1 400.5 L 84.1 400.0 L 57.7 400.5 Q 50.3 401.0 36.1 401.0 Q 35.1 401.0 35.1 398.1 Q 35.1 395.1 36.1 395.1 Q 57.2 395.1 67.2 382.9 Q 77.3 370.6 77.3 345.1Z M 319.8 408.4 89.0 134.9 Q 72.8 115.8 60.1 108.2 Q 47.4 100.6 34.6 100.6 Q 33.6 100.6 33.6 97.7 Q 33.6 94.8 34.6 94.8 L 53.7 95.2 Q 59.6 95.7 70.4 95.7 L 95.4 95.2 Q 100.3 94.8 106.7 94.8 Q 110.6 94.8 112.5 96.7 Q 114.5 98.7 118.4 104.6 L 130.2 120.2 L 321.3 350.5 L 325.2 407.4 Q 325.2 408.4 323.0 408.8 Q 320.8 409.3 319.8 408.4Z M 325.2 407.4 312.9 392.2 V 267.4 Q 312.9 125.6 303.6 113.1 Q 294.3 100.6 274.7 100.6 Q 273.7 100.6 273.7 97.7 Q 273.7 94.8 274.7 94.8 L 294.3 95.2 Q 309.0 96.2 319.3 96.2 Q 328.1 96.2 344.8 95.2 L 365.4 94.8 Q 366.4 94.8 366.4 97.7 Q 366.4 100.6 365.4 100.6 Q 325.2 100.6 325.2 151.1Z" fill="url(#gN)"/><path d="M 77.3 106.0 90.0 107.0 V 73.3 Q 90.0 370.6 99.5 382.9 Q 109.1 395.1 128.7 395.1 Q 129.7 395.1 129.7 398.1 Q 129.7 401.0 128.7 401.0 Q 116.0 401.0 109.1 400.5 L 84.1 400.0 L 57.7 400.5 Q 50.3 401.0 36.1 401.0 Q 35.1 401.0 35.1 398.1 Q 35.1 395.1 36.1 395.1 Q 57.2 395.1 67.2 382.9 Q 77.3 370.6 77.3 345.1Z M 319.8 408.4 89.0 134.9 Q 72.8 115.8 60.1 108.2 Q 47.4 100.6 34.6 100.6 Q 33.6 100.6 33.6 97.7 Q 33.6 94.8 34.6 94.8 L 53.7 95.2 Q 59.6 95.7 70.4 95.7 L 95.4 95.2 Q 100.3 94.8 106.7 94.8 Q 110.6 94.8 112.5 96.7 Q 114.5 98.7 118.4 104.6 L 130.2 120.2 L 321.3 350.5 L 325.2 407.4 Q 325.2 408.4 323.0 408.8 Q 320.8 409.3 319.8 408.4Z M 325.2 407.4 312.9 392.2 V 267.4 Q 312.9 125.6 303.6 113.1 Q 294.3 100.6 274.7 100.6 Q 273.7 100.6 273.7 97.7 Q 273.7 94.8 274.7 94.8 L 294.3 95.2 Q 309.0 96.2 319.3 96.2 Q 328.1 96.2 344.8 95.2 L 365.4 94.8 Q 366.4 94.8 366.4 97.7 Q 366.4 100.6 365.4 100.6 Q 325.2 100.6 325.2 151.1Z" fill="url(#gS)"/></g>
+<g class="face" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="ln p1" pathLength="1" d="M232 112C258 118 272 140 274 168C275 182 272 190 276 198C284 212 296 228 305 244C309 250 306 257 298 258C294 259 291 262 293 266C297 270 301 272 300 277C298 281 293 282 294 285C299 289 300 294 295 298C291 301 290 305 292 310C295 318 293 328 283 333C268 340 255 345 248 360C243 372 244 400 246 432"/>
+<path class="ln p2" pathLength="1" d="M232 112C206 100 172 106 156 134C140 162 144 200 158 230C170 256 172 286 160 316C148 346 152 378 140 410"/>
+<path class="ln p2" pathLength="1" d="M226 120C200 116 178 132 172 158C166 186 180 214 186 242C192 272 184 300 176 328C168 356 176 384 168 414"/>
+<path class="ln p3" pathLength="1" d="M238 116C226 134 220 160 222 190"/>
+<path class="ln p3" pathLength="1" d="M283 333C262 330 240 316 226 294C220 284 216 272 214 260"/>
+<path class="ln p4" pathLength="1" d="M200 366C206 390 207 414 204 444"/>
+<path class="ln p5" pathLength="1" d="M253 204C260 210 268 210 275 205"/>
+<path class="ln p6" pathLength="1" d="M257 208L254 213M263 210L261 215M269 209L268 214"/></g>
+</svg>
       </div>
     </div>
   </div>
@@ -349,7 +365,6 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
 
 <section class="band final" id="contato">
   <div class="wrap">
-    <span class="eyebrow">Contato</span>
     <h2>Pronta para se apaixonar pelo <em>seu reflexo</em>?</h2>
     <p class="lead">Me conta pelo WhatsApp o que você deseja mudar. Eu tiro suas dúvidas e já agendo a sua avaliação. Vai ser um prazer te receber!</p>
     <a class="btn" data-wa="Olá, Dra. Nayara! Vim pelo site e quero agendar minha avaliação." href="#contato"><svg><use href="#i-wa"/></svg>Agendar minha avaliação</a>
