@@ -84,9 +84,11 @@ header .btn{min-height:44px;padding:0 22px;font-size:14px}
 /* antes e depois */
 .galbox{position:relative}
 .gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--gold2) transparent}
-.gal .ph{flex:none;width:clamp(280px,30vw,380px);aspect-ratio:1;scroll-snap-align:start}
 .ba{flex:none;position:relative;aspect-ratio:var(--r);width:calc(clamp(380px,40vw,500px)*var(--r));border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--soft);scroll-snap-align:start;--p:50%;user-select:none;-webkit-user-select:none}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ba .phb{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;padding:0 8%;background:repeating-linear-gradient(135deg,#ece5de 0 14px,#e4dbd3 14px 15px);color:var(--mute);font-size:14px;font-weight:600;line-height:1.4;pointer-events:none}
+.ba .phb.after{justify-content:flex-end;text-align:right;background:repeating-linear-gradient(135deg,#f6f1ec 0 14px,#ede5dd 14px 15px)}
+.ba .phb small{font-weight:400}
 .ba .after{clip-path:inset(0 0 0 var(--p))}
 .ba .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none;box-shadow:0 0 8px #0005}
 .ba .knob{position:absolute;top:50%;left:var(--p);width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:var(--deep);color:#fff;display:grid;place-items:center;transform:translate(-50%,-50%);box-shadow:0 4px 16px #0005;cursor:ew-resize;touch-action:none;padding:0}
@@ -190,7 +192,7 @@ footer a{color:#efe6dd}
 .arrow{display:none}
 .gal,.faqs{margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}
 .ba{width:min(84vw,calc(440px*var(--r)))}
-.gal .ph{width:min(84vw,380px)}
+
 .q{flex-basis:84%}
 .swipe{display:block}
 .portrait{position:static}
@@ -384,16 +386,19 @@ document.getElementById('tx').innerHTML = TX.map(([t,d]) =>
   `<article class="rv"><div class="ic">${ICON}</div><h3>${t}</h3><p>${d}</p><a class="btn line" data-wa="Olá, Dra. Nayara! Vim pelo site e quero saber mais sobre ${t.toLowerCase()}." href="#contato"><svg><use href="#i-wa"/></svg>Agendar minha avaliação</a></article>`).join('');
 
 // [arquivo, largura, altura] de cada par antes/depois em img/ad/ (ex.: img/ad/01-antes.webp e img/ad/01-depois.webp).
-// Enquanto estiver vazio, a galeria mostra espaços reservados.
+// Enquanto estiver vazio, a galeria mostra cards de exemplo no mesmo formato.
 const FOTOS = [];
 const gal = document.getElementById('gal');
 const ARROWS = '<svg viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-gal.innerHTML = FOTOS.length ? FOTOS.map(([f, w, h], i) => `<div class="ba${i === 0 ? ' hint' : ''}" style="--r:${(w / h).toFixed(4)}">
-  <img src="img/ad/${f}-antes.webp" width="${w}" height="${h}" alt="Antes" loading="${i < 3 ? 'eager' : 'lazy'}">
-  <img class="after" src="img/ad/${f}-depois.webp" width="${w}" height="${h}" alt="Depois" loading="${i < 3 ? 'eager' : 'lazy'}">
+// sem fotos ainda: cards de exemplo no mesmo formato, com o arraste funcionando
+const PARES = FOTOS.length ? FOTOS : ['Lábios','Contorno facial','Rinomodelação','Toxina botulínica','Rejuvenescimento'].map(t => [null, 1000, 1000, t]);
+gal.innerHTML = PARES.map(([f, w, h, t], i) => `<div class="ba${i === 0 ? ' hint' : ''}" style="--r:${(w / h).toFixed(4)}">
+  ${f ? `<img src="img/ad/${f}-antes.webp" width="${w}" height="${h}" alt="Antes" loading="${i < 3 ? 'eager' : 'lazy'}">
+  <img class="after" src="img/ad/${f}-depois.webp" width="${w}" height="${h}" alt="Depois" loading="${i < 3 ? 'eager' : 'lazy'}">`
+  : `<div class="phb"><span>Foto antes<br><small>${t}</small></span></div><div class="phb after"><span>Foto depois<br><small>${t}</small></span></div>`}
   <div class="bar"></div><span class="tag tl">Antes</span><span class="tag tr">Depois</span>
   <button class="knob" type="button" role="slider" aria-label="Arraste para comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">${ARROWS}</button>
-</div>`).join('') : ['Lábios','Contorno facial','Rinomodelação','Toxina botulínica','Rejuvenescimento'].map(t => `<div class="ph" data-label="Foto antes e depois: ${t}"></div>`).join('');
+</div>`).join('');
 gal.querySelectorAll('.ba').forEach(card => {
   const knob = card.querySelector('.knob');
   let val = 50;
