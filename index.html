@@ -65,8 +65,10 @@ header .btn{min-height:44px;padding:0 22px;font-size:14px}
 .ticks li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;color:var(--mute)}
 .ticks svg{width:26px;height:26px;color:var(--gold)}
 .ticks b{color:var(--ink);font-weight:600}
-.rating{display:flex;align-items:center;gap:10px;margin:22px 0 0;font-size:14px;color:var(--mute)}
-.rating b{font:600 22px/1 "Cormorant Garamond",serif;color:var(--ink)}
+.gbadge{display:inline-flex;align-items:center;gap:14px;margin:0 0 26px;padding:10px 22px 10px 12px;border:1px solid #c9a26b80;border-radius:999px;background:linear-gradient(90deg,#c9a26b26,#c9a26b0a);box-shadow:0 10px 30px -18px #000}
+.gnum{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--metal);color:var(--on-gold);font:600 23px/1 "Cormorant Garamond",serif}
+.gtxt{display:flex;flex-direction:column;gap:3px;font-size:14px;font-weight:600;color:var(--ink);line-height:1.25}
+.gtxt .stars{font-size:16px;letter-spacing:.14em}
 .stars{color:var(--gold);letter-spacing:.12em;font-size:15px;font-style:normal}
 .stats{display:flex;flex-wrap:wrap;gap:20px 44px;margin:30px 0 0}.stats .anos{margin:0}.anos .stars{font-size:13px}
 .trust{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:13px;color:var(--mute)}
@@ -226,6 +228,7 @@ footer a{color:#efe6dd}
 .map,.map iframe{min-height:300px}}
 @media(max-width:600px){
 header .btn{display:none}
+.gbadge{padding-right:16px;gap:12px}.gnum{width:46px;height:46px;font-size:21px}.gtxt{font-size:13px}
 .brand{font-size:21px}.brand img{height:38px}.brand small{letter-spacing:.1em;font-size:9.5px}
 .time li{grid-template-columns:minmax(0,1fr);gap:4px}
 .hero .btn,.final .btn{width:100%}
@@ -259,6 +262,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
 <section class="hero band">
   <div class="wrap">
     <div>
+      <p class="gbadge"><span class="gnum">5,0</span><span class="gtxt"><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span>Nota máxima em avaliação do Google</span></p>
       <span class="eyebrow">Avaliação facial personalizada em Curitiba</span>
       <h1>Seu rosto mais harmônico, <em>sem perder a sua essência</em></h1>
       <p class="sub">Com a análise e trabalho de excelência da Dra. Nayara você pode:</p>
@@ -268,7 +272,6 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
         <li><svg><use href="#i-check"/></svg><span><b>Recuperar firmeza e viço da pele</b> com bioestimulador de colágeno</span></li>
       </ul>
       <a class="btn" data-wa="Olá, Dra. Nayara! Vim pelo site e quero agendar minha avaliação de harmonização facial." href="#contato"><svg><use href="#i-wa"/></svg>Agendar minha avaliação</a>
-      <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span><b>5,0</b><span>de nota no Google</span></p>
       <p class="trust"><i></i>Atendimento direto pelo WhatsApp · Avaliação individual</p>
     </div>
     <div class="archbox">
@@ -342,7 +345,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
       <h2>Dra. Nayara Costa</h2>
       <p class="big">Uma história de recomeços que virou propósito.</p>
       <p class="intro">Entrei na Biomedicina em 2010 sonhando com a perícia criminal. A estética me encontrou logo no segundo período e nunca mais saiu de mim.</p>
-      <div class="stats"><p class="anos"><b>+15</b><span>anos transformando<br>autoestimas</span></p><p class="anos"><b>5,0</b><span><i class="stars" aria-hidden="true">★★★★★</i><br>nota no Google</span></p></div>
+      <div class="stats"><p class="anos"><b>+15</b><span>anos transformando<br>autoestimas</span></p><p class="anos"><b>5,0</b><span><i class="stars" aria-hidden="true">★★★★★</i><br>nota máxima no Google</span></p></div>
       <ol class="time">
         <li><span class="y">2021</span><p><strong>O recomeço</strong>Uma cirurgia na coluna mudou todos os meus planos. Recomecei pela estética, onde estavam o meu talento e a minha experiência.</p></li>
         <li><span class="y">Bastidores</span><p><strong>Anos do outro lado do mercado</strong>Fui coordenadora técnica ao lado de uma médica, gerente de uma rede de franquias e representante da Rennova. Ali aprendi o que torna um resultado seguro e um atendimento inesquecível.</p></li>
