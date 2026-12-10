@@ -8,20 +8,21 @@
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Harmonização facial natural e sofisticada em Curitiba com a Dra. Nayara Costa, biomédica esteta. Contorno, lábios, toxina botulínica e bioestimuladores. Agende sua avaliação.">
-<meta name="theme-color" content="#f4ede5">
+<meta name="theme-color" content="#4d1622">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE clínica premium, clean e acolhedora; autoridade sem frieza
-   COLOUR branco #ffffff, areia clara #f6f2ee, grafite #1f1c1b, taupe champanhe #a8876a
+   COLOUR bordô #4d1622, bordô profundo #2c0b12, creme #f6ece2, dourado #d9b77e
    TYPE Cormorant Garamond (títulos) + Manrope (texto)
    LAYOUT mesmo esqueleto da LP da Dra. Hendy: hero com arco, antes/depois arrastável, objetivos,
    tratamentos, sobre com linha do tempo, dúvidas, contato com mapa, CTA fixo no celular */
-:root{color-scheme:light;
---bg:#f4ede5;--soft:#ebe2d7;--card:#ffffff;
---ink:#1f1c1b;--mute:#6d6562;--line:#e1d6ca;
---gold:#a8876a;--gold2:#c9b29b;--gold3:#e8dccd;--deep:#1f1c1b}
+:root{color-scheme:dark;
+--bg:#4d1622;--soft:#42121c;--card:#5a1d2a;
+--ink:#f6ece2;--mute:#dcc6ba;--line:#6f3340;
+--gold:#d9b77e;--gold2:#c39a5e;--gold3:#6a2633;--deep:#2c0b12;
+--metal:linear-gradient(135deg,#f1dcab,#cfa765 48%,#b88d50 62%,#e6c88e);--on-gold:#3a0f18}
 *{box-sizing:border-box;min-width:0}
 img{max-width:100%}[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -38,12 +39,12 @@ a{color:inherit}
 .eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
 .lead{font-size:18px;color:var(--mute);max-width:60ch}
 .rule{width:56px;height:1px;background:var(--gold);margin:20px 0 22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 30px;border-radius:999px;background:var(--deep);color:#fff;font-weight:600;font-size:15px;text-decoration:none;letter-spacing:.02em;transition:background .25s,transform .25s,box-shadow .25s;white-space:nowrap;box-shadow:0 12px 28px -14px #1f1c1b99}
-.btn:hover{background:#3a3432;transform:translateY(-2px);box-shadow:0 18px 34px -16px #1f1c1baa}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 30px;border-radius:999px;background:var(--metal);color:var(--on-gold);font-weight:700;font-size:15px;text-decoration:none;letter-spacing:.02em;transition:filter .25s,transform .25s,box-shadow .25s;white-space:nowrap;box-shadow:0 12px 28px -14px #12030699,inset 0 1px 0 #fff6}
+.btn:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 18px 34px -16px #120306cc,inset 0 1px 0 #fff6}
 .btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .btn svg{width:19px;height:19px;flex:none}
-.btn.line{background:transparent;color:var(--ink);border:1px solid var(--gold2);box-shadow:none}
-.btn.line:hover{background:var(--soft)}
+.btn.line{background:transparent;color:var(--gold);border:1px solid var(--gold2);box-shadow:none}
+.btn.line:hover{background:#ffffff0d;filter:none}
 .btn.light{background:#fff;color:var(--ink)}
 .btn.light:hover{background:var(--gold3)}
 /* header */
@@ -64,13 +65,17 @@ header .btn{min-height:44px;padding:0 22px;font-size:14px}
 .ticks li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;color:var(--mute)}
 .ticks svg{width:26px;height:26px;color:var(--gold)}
 .ticks b{color:var(--ink);font-weight:600}
+.rating{display:flex;align-items:center;gap:10px;margin:22px 0 0;font-size:14px;color:var(--mute)}
+.rating b{font:600 22px/1 "Cormorant Garamond",serif;color:var(--ink)}
+.stars{color:var(--gold);letter-spacing:.12em;font-size:15px;font-style:normal}
+.stats{display:flex;flex-wrap:wrap;gap:20px 44px;margin:30px 0 0}.stats .anos{margin:0}.anos .stars{font-size:13px}
 .trust{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:13px;color:var(--mute)}
-.trust i{width:8px;height:8px;border-radius:50%;background:#25a35a;box-shadow:0 0 0 4px #25a35a26}
+.trust i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #d9b77e2e}
 .archbox{position:relative;justify-self:center;width:min(100%,460px);order:-1}
 .arch{position:relative;aspect-ratio:1/1}
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
 .dust i{position:absolute;border-radius:50%;background:radial-gradient(#c9a26b,#d9b98466 45%,#d9b98400 70%);opacity:0;animation:bokeh linear infinite}
-.logo{position:absolute;left:50%;top:48%;width:100%;aspect-ratio:1400/927;translate:-50% -50%;filter:drop-shadow(0 1px .6px #3d27126b) drop-shadow(0 3px 5px #3d27123d) drop-shadow(0 14px 22px #3d271229);animation:lfloat 7s ease-in-out 3s infinite}
+.logo{position:absolute;left:50%;top:48%;width:100%;aspect-ratio:1400/927;translate:-50% -50%;filter:drop-shadow(0 1px .6px #1a050880) drop-shadow(0 3px 6px #1a050866) drop-shadow(0 14px 24px #1a050855);animation:lfloat 7s ease-in-out 3s infinite}
 .tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .tilt>*{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .l-rosto{overflow:visible;translate:0 0 20px}
@@ -96,7 +101,7 @@ header .btn{min-height:44px;padding:0 22px;font-size:14px}
 @keyframes shine{0%{background-position:130% 0}24%,100%{background-position:-30% 0}}
 @keyframes slide{to{transform:translateX(-50%)}}
 /* placeholders de foto */
-.ph{position:relative;overflow:hidden;border-radius:14px;background:repeating-linear-gradient(135deg,var(--soft) 0 14px,#efe8e2 14px 15px);border:1px solid var(--line);display:grid;place-items:center;text-align:center;color:var(--mute);font-size:13px;padding:16px}
+.ph{position:relative;overflow:hidden;border-radius:14px;background:repeating-linear-gradient(135deg,var(--soft) 0 14px,var(--card) 14px 15px);border:1px solid var(--line);display:grid;place-items:center;text-align:center;color:var(--mute);font-size:13px;padding:16px}
 .ph::after{content:attr(data-label)}
 /* antes e depois */
 .galbox{position:relative}
@@ -108,14 +113,14 @@ header .btn{min-height:44px;padding:0 22px;font-size:14px}
 .ba .phb small{font-weight:400}
 .ba .after{clip-path:inset(0 0 0 var(--p))}
 .ba .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none;box-shadow:0 0 8px #0005}
-.ba .knob{position:absolute;top:50%;left:var(--p);width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:var(--deep);color:#fff;display:grid;place-items:center;transform:translate(-50%,-50%);box-shadow:0 4px 16px #0005;cursor:ew-resize;touch-action:none;padding:0}
+.ba .knob{position:absolute;top:50%;left:var(--p);width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:var(--metal);color:var(--on-gold);display:grid;place-items:center;transform:translate(-50%,-50%);box-shadow:0 4px 16px #0005;cursor:ew-resize;touch-action:none;padding:0}
 .ba .knob svg{width:22px;height:22px;pointer-events:none}
 .ba .knob:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .ba.hint .knob{animation:nudge 1.6s ease-in-out 2}
 @keyframes nudge{25%{margin-left:-14px}75%{margin-left:14px}}
-.ba .tag{position:absolute;top:12px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:#ffffffe6;color:var(--ink);padding:5px 11px;border-radius:999px;pointer-events:none}
+.ba .tag{position:absolute;top:12px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:#fffaf2eb;color:var(--on-gold);padding:5px 11px;border-radius:999px;pointer-events:none}
 .ba .tl{left:12px}.ba .tr{right:12px}
-.arrow{position:absolute;top:calc(50% - 30px);width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px #1f1c1b55;z-index:2}
+.arrow{position:absolute;top:calc(50% - 30px);width:48px;height:48px;border-radius:50%;border:1px solid var(--gold2);background:var(--card);color:var(--gold);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px #12030699;z-index:2}
 .arrow svg{width:20px;height:20px}
 .arrow.prev{left:-20px}.arrow.next{right:-20px}
 .arrow[disabled]{opacity:0;pointer-events:none}
@@ -127,7 +132,7 @@ header .btn{min-height:44px;padding:0 22px;font-size:14px}
 .head .lead{margin:0}
 .goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .goal{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px 30px 32px;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
-.goal:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px #1f1c1b55}
+.goal:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px #120306cc}
 .goal .n{font:italic 500 54px/1 "Cormorant Garamond",serif;color:var(--gold2);margin-bottom:22px}
 .goal .num{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px}
 .goal p{color:var(--mute);margin:14px 0 0}
@@ -135,7 +140,7 @@ header .btn{min-height:44px;padding:0 22px;font-size:14px}
 .cta-row p{margin:0;font:500 22px "Cormorant Garamond",serif}
 /* tratamentos */
 .tx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
-.tx article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 26px;display:flex;flex-direction:column;gap:12px}
+.tx article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 26px;display:flex;flex-direction:column;gap:12px}
 .tx article{overflow:hidden}
 .tx figure{margin:-28px -26px 8px;aspect-ratio:4/3;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--gold3),var(--soft));display:grid;place-items:center;border-bottom:1px solid var(--line)}
 .tx figure::before{content:"";width:34px;height:34px;opacity:.55;background:currentColor;color:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -147,7 +152,7 @@ header .btn{min-height:44px;padding:0 22px;font-size:14px}
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,84px);align-items:start}
 .portrait{position:sticky;top:100px}
 .so-m{display:none!important}
-.portrait figure{margin:0;aspect-ratio:4/5;border-radius:999px 999px 20px 20px;overflow:hidden;box-shadow:0 30px 70px -36px #1f1c1b88}
+.portrait figure{margin:0;aspect-ratio:4/5;border-radius:999px 999px 20px 20px;overflow:hidden;box-shadow:0 30px 70px -36px #120306}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
 .big{font:500 clamp(24px,2.6vw,30px)/1.3 "Cormorant Garamond",serif;margin:20px 0 10px}
 .intro{color:var(--mute);font-size:17px}
@@ -166,9 +171,9 @@ blockquote p{font:500 clamp(20px,2.1vw,24px)/1.45 "Cormorant Garamond",serif;mar
 /* dúvidas */
 .faqbox{position:relative}
 .faqs{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start;padding:4px 0 14px;scrollbar-width:thin;scrollbar-color:var(--gold2) transparent}
-.q{flex:0 0 clamp(280px,31vw,370px);scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 26px 24px;transition:border-color .3s,box-shadow .3s}
+.q{flex:0 0 clamp(280px,31vw,370px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 26px 24px;transition:border-color .3s,box-shadow .3s}
 .q:hover{border-color:var(--gold2)}
-.q[open]{border-color:var(--gold2);box-shadow:0 24px 50px -30px #1f1c1b55}
+.q[open]{border-color:var(--gold2);box-shadow:0 24px 50px -30px #120306cc}
 .q summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .q summary::-webkit-details-marker{display:none}
 .q summary:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:8px}
@@ -190,10 +195,10 @@ blockquote p{font:500 clamp(20px,2.1vw,24px)/1.45 "Cormorant Garamond",serif;mar
 .final .lead{margin:18px auto 30px}
 .contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;margin-top:56px;text-align:left}
 .info{display:grid;gap:14px;align-content:start}
-.info div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;gap:14px;align-items:flex-start;font-size:15px;color:var(--mute)}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;gap:14px;align-items:flex-start;font-size:15px;color:var(--mute)}
 .info svg{flex:none;width:26px;height:26px;color:var(--gold)}
 .info b{display:block;color:var(--ink);margin-bottom:2px}
-.info a{color:var(--ink);font-weight:600}
+.info a{color:var(--gold);font-weight:600;white-space:nowrap}
 .map{border-radius:20px;overflow:hidden;border:1px solid var(--line);min-height:380px;background:var(--soft)}
 .map iframe{display:block;width:100%;height:100%;min-height:380px;border:0}
 footer{background:var(--deep);color:#bdb3ad;font-size:13px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -221,10 +226,11 @@ footer a{color:#efe6dd}
 .map,.map iframe{min-height:300px}}
 @media(max-width:600px){
 header .btn{display:none}
+.brand{font-size:21px}.brand img{height:38px}.brand small{letter-spacing:.1em;font-size:9.5px}
 .time li{grid-template-columns:minmax(0,1fr);gap:4px}
 .hero .btn,.final .btn{width:100%}
-.float{display:flex;position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;background:var(--deep);border:1px solid #c9b29b66;box-shadow:0 14px 30px -10px #1f1c1b99}
-.float:hover{background:#3a3432}.float svg{color:var(--gold2)}
+.float{display:flex;position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;border:1px solid #fff3d64d;box-shadow:0 14px 30px -10px #120306cc,inset 0 1px 0 #fff6}
+
 footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.strip div,.archbox *,.archbox *::before,.archbox *::after{animation:none!important}.l-rosto path{stroke-dashoffset:0}.l-letras{-webkit-mask:none;mask:none}.l-nome{opacity:1}.shine,.dust{display:none}.rv{opacity:1;transform:none}}
 @keyframes fade{to{opacity:1}}
@@ -243,7 +249,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#topo"><img src="img/logo/simbolo.webp" alt="" width="480" height="227"><span>Dra. Nayara Costa<small>Biomédica esteta</small></span></a>
+    <a class="brand" href="#topo"><img src="img/logo/simbolo.webp" alt="" width="480" height="227"><span>Dra. Nayara Costa<small>Biomédica esteta · CRBM 1117</small></span></a>
     <nav><a href="#resultados">Resultados</a><a href="#objetivos">Objetivos</a><a href="#tratamentos">Tratamentos</a><a href="#sobre">Sobre</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
     <a class="btn" data-wa="Olá, Dra. Nayara! Vim pelo site e quero agendar minha avaliação." href="#contato"><svg><use href="#i-wa"/></svg>Agendar minha avaliação</a>
   </div>
@@ -262,12 +268,13 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
         <li><svg><use href="#i-check"/></svg><span><b>Recuperar firmeza e viço da pele</b> com bioestimulador de colágeno</span></li>
       </ul>
       <a class="btn" data-wa="Olá, Dra. Nayara! Vim pelo site e quero agendar minha avaliação de harmonização facial." href="#contato"><svg><use href="#i-wa"/></svg>Agendar minha avaliação</a>
+      <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span><b>5,0</b><span>de nota no Google</span></p>
       <p class="trust"><i></i>Atendimento direto pelo WhatsApp · Avaliação individual</p>
     </div>
     <div class="archbox">
       <div class="arch">
         <div class="dust" aria-hidden="true"></div>
-        <div class="logo" role="img" aria-label="Logo da Dra. Nayara Costa, especialista em HOF: rosto feminino em traço dourado formando as iniciais NC">
+        <div class="logo" role="img" aria-label="Logo da Dra. Nayara Costa, referência em harmonização facial: rosto feminino em traço dourado formando as iniciais NC">
           <div class="tilt" aria-hidden="true">
             <svg class="l-rosto" viewBox="134.4 139.0 448.5 297.0" aria-hidden="true"><defs><linearGradient id="fg" gradientUnits="userSpaceOnUse" x1="140" y1="140" x2="580" y2="420"><stop offset="0" stop-color="#9a7340"/><stop offset=".14" stop-color="#ecd3a0"/><stop offset=".27" stop-color="#b68c4f"/><stop offset=".4" stop-color="#f6e4bb"/><stop offset=".53" stop-color="#ab8045"/><stop offset=".67" stop-color="#e6c990"/><stop offset=".8" stop-color="#9c7241"/><stop offset=".92" stop-color="#f1dcab"/><stop offset="1" stop-color="#a27844"/></linearGradient></defs><g class="fio"><path pathLength="1" style="--d:0.1s;--t:0.7s" d="M 182.72 193.20 C 179.12 207.60 176.24 219.12 171.20 229.20 C 164.00 245.04 152.48 258.00 145.28 267.36 C 142.40 271.68 143.84 276.00 148.88 276.72 C 152.48 277.44 155.36 276.72 158.24 278.16"/><path pathLength="1" style="--d:0.65s;--t:0.22s" d="M 153.92 272.40 C 157.52 270.24 161.84 272.40 160.40 276.00"/><path pathLength="1" style="--d:0.5s;--t:0.4s" d="M 182.00 202.56 C 192.80 196.80 205.04 200.40 213.68 211.20 C 202.88 206.88 192.08 205.44 182.00 205.44"/><path pathLength="1" style="--d:0.6s;--t:0.4s" d="M 187.04 209.04 C 178.40 220.56 177.68 234.96 183.44 243.60 C 187.04 247.92 192.80 250.08 199.28 248.64"/><path pathLength="1" style="--d:0.72s;--t:0.3s" d="M 172.64 298.32 C 164.72 290.40 151.76 288.24 148.16 293.28 C 146.00 297.60 156.08 301.20 172.64 298.32"/><path pathLength="1" style="--d:0.82s;--t:0.3s" d="M 172.64 302.64 C 161.84 302.64 151.76 302.64 149.60 306.96 C 148.16 312.00 156.80 314.88 166.88 310.56"/><path pathLength="1" style="--d:0.92s;--t:0.3s" d="M 157.52 319.92 C 151.76 325.68 148.88 330.72 149.60 335.04 C 150.32 340.08 154.64 342.24 161.84 342.24"/></g><g class="luz"><path pathLength="1" style="--d:0.1s;--t:0.7s" d="M 182.72 193.20 C 179.12 207.60 176.24 219.12 171.20 229.20 C 164.00 245.04 152.48 258.00 145.28 267.36 C 142.40 271.68 143.84 276.00 148.88 276.72 C 152.48 277.44 155.36 276.72 158.24 278.16"/><path pathLength="1" style="--d:0.65s;--t:0.22s" d="M 153.92 272.40 C 157.52 270.24 161.84 272.40 160.40 276.00"/><path pathLength="1" style="--d:0.5s;--t:0.4s" d="M 182.00 202.56 C 192.80 196.80 205.04 200.40 213.68 211.20 C 202.88 206.88 192.08 205.44 182.00 205.44"/><path pathLength="1" style="--d:0.6s;--t:0.4s" d="M 187.04 209.04 C 178.40 220.56 177.68 234.96 183.44 243.60 C 187.04 247.92 192.80 250.08 199.28 248.64"/><path pathLength="1" style="--d:0.72s;--t:0.3s" d="M 172.64 298.32 C 164.72 290.40 151.76 288.24 148.16 293.28 C 146.00 297.60 156.08 301.20 172.64 298.32"/><path pathLength="1" style="--d:0.82s;--t:0.3s" d="M 172.64 302.64 C 161.84 302.64 151.76 302.64 149.60 306.96 C 148.16 312.00 156.80 314.88 166.88 310.56"/><path pathLength="1" style="--d:0.92s;--t:0.3s" d="M 157.52 319.92 C 151.76 325.68 148.88 330.72 149.60 335.04 C 150.32 340.08 154.64 342.24 161.84 342.24"/></g></svg>
             <img class="l-letras" src="img/logo/h-letras.webp" alt="" width="1400" height="927">
@@ -335,7 +342,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
       <h2>Dra. Nayara Costa</h2>
       <p class="big">Uma história de recomeços que virou propósito.</p>
       <p class="intro">Entrei na Biomedicina em 2010 sonhando com a perícia criminal. A estética me encontrou logo no segundo período e nunca mais saiu de mim.</p>
-      <p class="anos"><b>+15</b><span>anos transformando<br>autoestimas</span></p>
+      <div class="stats"><p class="anos"><b>+15</b><span>anos transformando<br>autoestimas</span></p><p class="anos"><b>5,0</b><span><i class="stars" aria-hidden="true">★★★★★</i><br>nota no Google</span></p></div>
       <ol class="time">
         <li><span class="y">2021</span><p><strong>O recomeço</strong>Uma cirurgia na coluna mudou todos os meus planos. Recomecei pela estética, onde estavam o meu talento e a minha experiência.</p></li>
         <li><span class="y">Bastidores</span><p><strong>Anos do outro lado do mercado</strong>Fui coordenadora técnica ao lado de uma médica, gerente de uma rede de franquias e representante da Rennova. Ali aprendi o que torna um resultado seguro e um atendimento inesquecível.</p></li>
@@ -388,7 +395,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
 </section>
 </main>
 
-<footer><div class="wrap"><span>Dra. Nayara Costa · Biomédica esteta · Harmonização Facial</span><span>Av. João Gualberto, 1881 · Sala 904 · Juvevê, Curitiba – PR · <a href="https://www.instagram.com/dra.nayarabcosta/" target="_blank" rel="noopener">@dra.nayarabcosta</a></span></div></footer>
+<footer><div class="wrap"><span>Dra. Nayara Costa · Biomédica esteta · CRBM 1117 · Referência em Harmonização Facial</span><span>Av. João Gualberto, 1881 · Sala 904 · Juvevê, Curitiba – PR · <a href="https://www.instagram.com/dra.nayarabcosta/" target="_blank" rel="noopener">@dra.nayarabcosta</a></span></div></footer>
 <a class="btn float" data-wa="Olá, Dra. Nayara! Vim pelo site e quero agendar minha avaliação." href="#contato"><svg><use href="#i-wa"/></svg>Agendar minha avaliação</a>
 
 <script>
