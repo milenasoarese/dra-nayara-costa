@@ -8,21 +8,21 @@
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Harmonização facial natural e sofisticada em Curitiba com a Dra. Nayara Costa, biomédica esteta. Contorno, lábios, toxina botulínica e bioestimuladores. Agende sua avaliação.">
-<meta name="theme-color" content="#4d1622">
+<meta name="theme-color" content="#2b1622">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE clínica premium, clean e acolhedora; autoridade sem frieza
-   COLOUR bordô #4d1622, bordô profundo #2c0b12, creme #f6ece2, dourado #d9b77e
+   COLOUR ameixa profunda #2b1622, ameixa #3d1f30, nude #f7ece8, dourado champanhe #c9a26b
    TYPE Cormorant Garamond (títulos) + Manrope (texto)
    LAYOUT mesmo esqueleto da LP da Dra. Hendy: hero com arco, antes/depois arrastável, objetivos,
    tratamentos, sobre com linha do tempo, dúvidas, contato com mapa, CTA fixo no celular */
 :root{color-scheme:dark;
---bg:#4d1622;--soft:#42121c;--card:#5a1d2a;
---ink:#f6ece2;--mute:#dcc6ba;--line:#6f3340;
---gold:#d9b77e;--gold2:#c39a5e;--gold3:#6a2633;--deep:#2c0b12;
---metal:linear-gradient(135deg,#f1dcab,#cfa765 48%,#b88d50 62%,#e6c88e);--on-gold:#3a0f18}
+--bg:#2b1622;--soft:#241119;--card:#3a2030;
+--ink:#f7ece8;--mute:#cdb5bd;--line:#4a2a3b;
+--gold:#d8b47f;--gold2:#c9a26b;--gold3:#3d1f30;--deep:#1d0e17;
+--metal:#c9a26b;--metal2:#e4c99d;--on-gold:#2b1622}
 *{box-sizing:border-box;min-width:0}
 img{max-width:100%}[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -39,12 +39,12 @@ a{color:inherit}
 .eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
 .lead{font-size:18px;color:var(--mute);max-width:60ch}
 .rule{width:56px;height:1px;background:var(--gold);margin:20px 0 22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 30px;border-radius:999px;background:var(--metal);color:var(--on-gold);font-weight:700;font-size:15px;text-decoration:none;letter-spacing:.02em;transition:filter .25s,transform .25s,box-shadow .25s;white-space:nowrap;box-shadow:0 12px 28px -14px #12030699,inset 0 1px 0 #fff6}
-.btn:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 18px 34px -16px #120306cc,inset 0 1px 0 #fff6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 30px;border-radius:999px;background:var(--metal);color:var(--on-gold);font-weight:700;font-size:15px;text-decoration:none;letter-spacing:.02em;transition:background .25s,transform .25s,box-shadow .25s;white-space:nowrap;box-shadow:0 12px 28px -14px #0009}
+.btn:hover{background:var(--metal2);transform:translateY(-2px);box-shadow:0 18px 34px -16px #000c}
 .btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .btn svg{width:19px;height:19px;flex:none}
 .btn.line{background:transparent;color:var(--gold);border:1px solid var(--gold2);box-shadow:none}
-.btn.line:hover{background:#ffffff0d;filter:none}
+.btn.line:hover{background:#ffffff0d}
 .btn.light{background:#fff;color:var(--ink)}
 .btn.light:hover{background:var(--gold3)}
 /* header */
@@ -57,7 +57,7 @@ nav{display:flex;gap:26px;margin-left:auto;font-size:14px}
 nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
 header .btn{min-height:44px;padding:0 22px;font-size:14px}
 /* hero */
-.hero{background:radial-gradient(70% 90% at 88% 20%,var(--gold3),transparent 70%),linear-gradient(180deg,var(--bg),var(--soft));position:relative;overflow:hidden}
+.hero{background:radial-gradient(120% 90% at 85% 10%,#3d1f30,var(--bg) 60%);position:relative;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
 .hero h1{font-size:clamp(46px,6.2vw,80px)}
 .hero .sub{font-size:19px;margin:24px 0 16px;color:var(--mute)}
@@ -70,12 +70,12 @@ header .btn{min-height:44px;padding:0 22px;font-size:14px}
 .stars{color:var(--gold);letter-spacing:.12em;font-size:15px;font-style:normal}
 .stats{display:flex;flex-wrap:wrap;gap:20px 44px;margin:30px 0 0}.stats .anos{margin:0}.anos .stars{font-size:13px}
 .trust{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:13px;color:var(--mute)}
-.trust i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #d9b77e2e}
+.trust i{width:8px;height:8px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 4px #c9a26b2e}
 .archbox{position:relative;justify-self:center;width:min(100%,460px);order:-1}
 .arch{position:relative;aspect-ratio:1/1}
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
 .dust i{position:absolute;border-radius:50%;background:radial-gradient(#c9a26b,#d9b98466 45%,#d9b98400 70%);opacity:0;animation:bokeh linear infinite}
-.logo{position:absolute;left:50%;top:48%;width:100%;aspect-ratio:1400/927;translate:-50% -50%;filter:drop-shadow(0 1px .6px #1a050880) drop-shadow(0 3px 6px #1a050866) drop-shadow(0 14px 24px #1a050855);animation:lfloat 7s ease-in-out 3s infinite}
+.logo{position:absolute;left:50%;top:48%;width:100%;aspect-ratio:1400/927;translate:-50% -50%;filter:drop-shadow(0 1px .6px #0e050a80) drop-shadow(0 3px 6px #0e050a66) drop-shadow(0 14px 24px #0e050a55);animation:lfloat 7s ease-in-out 3s infinite}
 .tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .tilt>*{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .l-rosto{overflow:visible;translate:0 0 20px}
@@ -120,7 +120,7 @@ header .btn{min-height:44px;padding:0 22px;font-size:14px}
 @keyframes nudge{25%{margin-left:-14px}75%{margin-left:14px}}
 .ba .tag{position:absolute;top:12px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:#fffaf2eb;color:var(--on-gold);padding:5px 11px;border-radius:999px;pointer-events:none}
 .ba .tl{left:12px}.ba .tr{right:12px}
-.arrow{position:absolute;top:calc(50% - 30px);width:48px;height:48px;border-radius:50%;border:1px solid var(--gold2);background:var(--card);color:var(--gold);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px #12030699;z-index:2}
+.arrow{position:absolute;top:calc(50% - 30px);width:48px;height:48px;border-radius:50%;border:1px solid var(--gold2);background:var(--card);color:var(--gold);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px #0a040899;z-index:2}
 .arrow svg{width:20px;height:20px}
 .arrow.prev{left:-20px}.arrow.next{right:-20px}
 .arrow[disabled]{opacity:0;pointer-events:none}
@@ -132,7 +132,7 @@ header .btn{min-height:44px;padding:0 22px;font-size:14px}
 .head .lead{margin:0}
 .goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .goal{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px 30px 32px;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
-.goal:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px #120306cc}
+.goal:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px #0a0408cc}
 .goal .n{font:italic 500 54px/1 "Cormorant Garamond",serif;color:var(--gold2);margin-bottom:22px}
 .goal .num{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px}
 .goal p{color:var(--mute);margin:14px 0 0}
@@ -152,7 +152,7 @@ header .btn{min-height:44px;padding:0 22px;font-size:14px}
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,84px);align-items:start}
 .portrait{position:sticky;top:100px}
 .so-m{display:none!important}
-.portrait figure{margin:0;aspect-ratio:4/5;border-radius:999px 999px 20px 20px;overflow:hidden;box-shadow:0 30px 70px -36px #120306}
+.portrait figure{margin:0;aspect-ratio:4/5;border-radius:999px 999px 20px 20px;overflow:hidden;box-shadow:0 30px 70px -36px #0a0408}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
 .big{font:500 clamp(24px,2.6vw,30px)/1.3 "Cormorant Garamond",serif;margin:20px 0 10px}
 .intro{color:var(--mute);font-size:17px}
@@ -173,7 +173,7 @@ blockquote p{font:500 clamp(20px,2.1vw,24px)/1.45 "Cormorant Garamond",serif;mar
 .faqs{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start;padding:4px 0 14px;scrollbar-width:thin;scrollbar-color:var(--gold2) transparent}
 .q{flex:0 0 clamp(280px,31vw,370px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 26px 24px;transition:border-color .3s,box-shadow .3s}
 .q:hover{border-color:var(--gold2)}
-.q[open]{border-color:var(--gold2);box-shadow:0 24px 50px -30px #120306cc}
+.q[open]{border-color:var(--gold2);box-shadow:0 24px 50px -30px #0a0408cc}
 .q summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .q summary::-webkit-details-marker{display:none}
 .q summary:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:8px}
@@ -190,7 +190,7 @@ blockquote p{font:500 clamp(20px,2.1vw,24px)/1.45 "Cormorant Garamond",serif;mar
 .q .a{color:var(--mute);margin:18px 0 0;padding-top:18px;border-top:1px solid var(--line);animation:fade .4s ease both;opacity:0}
 #faqbox .arrow{top:96px}
 /* contato */
-.final{text-align:center}
+.final{text-align:center;background:radial-gradient(90% 120% at 15% 0%,#3d1f30,var(--bg) 65%)}
 .final h2{max-width:20ch;margin:0 auto}
 .final .lead{margin:18px auto 30px}
 .contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;margin-top:56px;text-align:left}
@@ -229,7 +229,7 @@ header .btn{display:none}
 .brand{font-size:21px}.brand img{height:38px}.brand small{letter-spacing:.1em;font-size:9.5px}
 .time li{grid-template-columns:minmax(0,1fr);gap:4px}
 .hero .btn,.final .btn{width:100%}
-.float{display:flex;position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;border:1px solid #fff3d64d;box-shadow:0 14px 30px -10px #120306cc,inset 0 1px 0 #fff6}
+.float{display:flex;position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;box-shadow:0 14px 30px -10px #000c}
 
 footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.strip div,.archbox *,.archbox *::before,.archbox *::after{animation:none!important}.l-rosto path{stroke-dashoffset:0}.l-letras{-webkit-mask:none;mask:none}.l-nome{opacity:1}.shine,.dust{display:none}.rv{opacity:1;transform:none}}
