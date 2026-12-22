@@ -291,8 +291,8 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
 </section>
 
 <div class="strip" aria-hidden="true"><div>
-  <span>Harmonização facial</span><span>Preenchimento labial</span><span>Toxina botulínica</span><span>Rinomodelação</span><span>Contorno mandibular</span><span>Bioestimulador de colágeno</span><span>Harmonização masculina</span>
-  <span>Harmonização facial</span><span>Preenchimento labial</span><span>Toxina botulínica</span><span>Rinomodelação</span><span>Contorno mandibular</span><span>Bioestimulador de colágeno</span><span>Harmonização masculina</span>
+  <span>Harmonização facial</span><span>Preenchimento labial</span><span>Toxina botulínica</span><span>Rinomodelação</span><span>Contorno mandibular</span><span>Bioestimulador de colágeno</span><span>Perfiloplastia</span>
+  <span>Harmonização facial</span><span>Preenchimento labial</span><span>Toxina botulínica</span><span>Rinomodelação</span><span>Contorno mandibular</span><span>Bioestimulador de colágeno</span><span>Perfiloplastia</span>
 </div></div>
 
 <section class="band soft" id="resultados">
@@ -414,7 +414,7 @@ const TX = [
   ['rinomodelacao','Rinomodelação','Corrige pequenas imperfeições e eleva a ponta do nariz sem cirurgia, para um perfil mais harmônico.'],
   ['mandibula-mento','Contorno mandibular e mento','Define a mandíbula e projeta o queixo, trazendo mais estrutura e proporção ao rosto.'],
   ['bioestimulador','Bioestimulador de colágeno','Devolve firmeza, sustentação e viço à pele, tratando a flacidez de forma progressiva e natural.'],
-  ['masculina','Harmonização masculina','Traços mais marcantes e definidos, preservando a masculinidade e a naturalidade do rosto.']
+  ['perfiloplastia','Perfiloplastia','Equilibra nariz, lábios e queixo em conjunto para um perfil mais harmônico e proporcional, sem cirurgia.']
 ];
 document.getElementById('tx').innerHTML = TX.map(([f,t,d]) =>
   `<article class="rv"><figure><img src="img/tratamentos/${f}.webp" alt="${t}" width="1200" height="900" loading="lazy" onerror="this.remove()"></figure><h3>${t}</h3><p>${d}</p><a class="btn line" data-wa="Olá, Dra. Nayara! Vim pelo site e quero saber mais sobre ${t.toLowerCase()}." href="#contato"><svg><use href="#i-wa"/></svg>Agendar minha avaliação</a></article>`).join('');
